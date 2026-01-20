@@ -1,0 +1,16 @@
+# 项目排除路径
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+/venvMyBlog/
+venv/
+.venv/
+
+db.sqlite3
+
+.idea/
+
+.env
