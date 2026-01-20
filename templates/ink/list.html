@@ -1,0 +1,58 @@
+{#作用：文章列表（L0 外层），先用静态示例数据占位。#}
+{#以后接数据库时，把示例文章换成 {% for post in posts %} 就行。#}
+
+
+{% extends "base.html" %}
+
+{% block title %}Ink · MyBlogLife{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Ink</h2>
+      <p class="muted">学习笔记与文章（L0 外层列表）</p>
+    </div>
+
+    <div class="card">
+      <p class="muted">
+        这里是文章区（Ink）。目前是极简起步版：先跑通页面与风格，
+        后续会接数据库、标签、搜索与分页。
+      </p>
+    </div>
+
+    <div class="list" style="margin-top:16px;">
+      <!-- 示例文章 1 -->
+      <article class="post-card">
+        <h3 class="post-title">
+          <a href="{% url 'ink:detail' 1 %}">Django 模板继承：base / block / extends</a>
+        </h3>
+        <p class="muted">快速理解 Django 模板结构，减少重复 HTML。</p>
+        <p class="muted" style="font-size:12px;">2026-01-20 · #Django</p>
+      </article>
+
+      <!-- 示例文章 2 -->
+      <article class="post-card">
+        <h3 class="post-title">
+          <a href="{% url 'ink:detail' 2 %}">PaperMod 迁移到 Django：static / templates 对照</a>
+        </h3>
+        <p class="muted">把主题里的 CSS/图片/HTML 拆出来放进 Django 项目。</p>
+        <p class="muted" style="font-size:12px;">2026-01-18 · #CSS #Theme</p>
+      </article>
+
+      <!-- 示例文章 3 -->
+      <article class="post-card">
+        <h3 class="post-title">
+          <a href="{% url 'ink:detail' 3 %}">个人站 L0 先上线：MVP 的拆分方法</a>
+        </h3>
+        <p class="muted">先做最外层页面，再逐步升级分层与私密内容。</p>
+        <p class="muted" style="font-size:12px;">2026-01-17 · #Plan</p>
+      </article>
+    </div>
+
+    <div class="section-actions" style="margin-top:16px;">
+      <a class="btn btn-ghost" href="{% url 'pages:home' %}">回到 Home</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}About · MyBlogLife{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>About</h2>
+      <p class="muted">关于我 & 关于这个网站</p>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">我是谁</h3>
+      <p>
+        你好，我是 ZHUXIAOJUN。  
+        我在这里记录生活、学习过程，以及一些长期整理的内容。
+      </p>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h3 class="card-title">这个网站用来做什么</h3>
+      <p class="muted">
+        MyBlogLife 是一个长期使用的个人站点，主要包括：
+      </p>
+      <ul class="muted">
+        <li>📖 Ink：学习笔记与文章</li>
+        <li>🎨 Gallery：插画、宠物、运动等记录</li>
+        <li>📦 Resources：整理后的资源与链接</li>
+      </ul>
+      <p class="muted">
+        目前你看到的是最外层（L0）内容，后续会逐步升级更多层级。
+      </p>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h3 class="card-title">联系方式（公开）</h3>
+      <div class="contact-card">
+        <div class="contact-row">
+          <span class="label">Email</span>
+          <span class="value">your_email@example.com</span>
+        </div>
+        <div class="contact-row">
+          <span class="label">GitHub</span>
+          <span class="value">
+            <a href="#" target="_blank">github.com/yourname</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

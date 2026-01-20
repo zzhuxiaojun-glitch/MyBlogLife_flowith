@@ -1,0 +1,49 @@
+{#templates/pages/gallery.html#}
+{##}
+{#作用定位（L0）#}
+{#展示“我有这些内容”，而不是“一次性全给你看”#}
+{##}
+{#放什么？——#}
+{#分类说明#}
+{#少量预览#}
+{##}
+{#明确：这是外层预览#}
+
+
+{% extends "base.html" %}
+
+{% block title %}Gallery · MyBlogLife{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Gallery</h2>
+      <p class="muted">插画 · 宠物 · 运动 · 生活记录（L0 预览）</p>
+    </div>
+
+    <div class="card">
+      <p class="muted">
+        Gallery 用来保存一些视觉记录。  
+        这里展示的是最外层预览版本，更多内容会在后续分层中开放。
+      </p>
+    </div>
+
+    <div class="grid" style="margin-top:16px;">
+      <div class="tile">插画 · Preview</div>
+      <div class="tile">插画 · Preview</div>
+      <div class="tile">宠物 · Preview</div>
+      <div class="tile">运动 · Preview</div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h3 class="card-title">分类说明</h3>
+      <ul class="muted">
+        <li>🎨 插画 / 漫画 / 图片处理</li>
+        <li>🐾 宠物记录</li>
+        <li>🏀 运动与日常</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

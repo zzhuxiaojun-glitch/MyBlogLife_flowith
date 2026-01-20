@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <!-- 1) 基础 meta：移动端适配 -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 2) title：子页面可以覆盖 -->
+  <title>{% block title %}MyBlogLife{% endblock %}</title>
+
+  <!-- 3) 全站 CSS：你后面接 PaperMod 就改这里 -->
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+
+  <!-- 4) 子页面额外 CSS 的插槽（可选） -->
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+  <!-- 5) 头部导航：抽成 partial，复用 -->
+  {% include "partials/_header.html" %}
+
+  <!-- 6) 主内容区域：各页面只填这里 -->
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- 7) 页脚：抽成 partial，复用 -->
+  {% include "partials/_footer.html" %}
+
+  <!-- 8) 子页面额外 JS 的插槽（可选） -->
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

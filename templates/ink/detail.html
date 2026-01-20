@@ -1,0 +1,63 @@
+{#作用：单篇文章详情页。#}
+{#这里先用 pk 做一个最简单的“示例文章路由”，让你先看到效果。#}
+{#以后接数据库后，直接把标题/正文替换成 post.title / post.content。#}
+
+
+{% extends "base.html" %}
+
+{% block title %}Ink Detail · MyBlogLife{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="card">
+      <p class="muted" style="margin:0;">
+        <a href="{% url 'ink:list' %}">← 返回 Ink 列表</a>
+      </p>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <!-- 简易示例：根据 pk 显示不同内容 -->
+      {% if pk == 1 %}
+        <h2 style="margin:0 0 6px;">Django 模板继承：base / block / extends</h2>
+        <p class="muted" style="margin-top:0;">2026-01-20 · #Django</p>
+        <p>
+          这篇是示例文章。你可以把全站公共结构放进 <b>base.html</b>，
+          再让各页面用 <b>{% verbatim %}{% extends %}{% endverbatim %}</b> 继承，
+          用 <b>{% verbatim %}{% block %}{% endverbatim %}</b> 填内容。
+        </p>
+        <p class="muted">
+          后续接数据库后，这里会变成：标题、正文、标签、上一篇/下一篇等。
+        </p>
+
+      {% elif pk == 2 %}
+        <h2 style="margin:0 0 6px;">PaperMod 迁移到 Django：static / templates 对照</h2>
+        <p class="muted" style="margin-top:0;">2026-01-18 · #CSS #Theme</p>
+        <p>
+          主题里的 CSS/JS/图片放进 Django 的 <b>static/</b>，
+          HTML 结构放进 <b>templates/</b>。
+          CSS 只有被 HTML 引用并在浏览器打开时才会“生效”。
+        </p>
+
+      {% elif pk == 3 %}
+        <h2 style="margin:0 0 6px;">个人站 L0 先上线：MVP 的拆分方法</h2>
+        <p class="muted" style="margin-top:0;">2026-01-17 · #Plan</p>
+        <p>
+          先完成 L0 外层（Home / About / Gallery / Resources / Ink），
+          保证能公网访问、页面好看、结构清晰。
+          然后再逐步加入：访问码、用户分层、深层内容、私密资源下载。
+        </p>
+
+      {% else %}
+        <h2 style="margin:0 0 6px;">未找到示例文章</h2>
+        <p class="muted">目前仅有 1~3 的示例文章。后续接数据库后这里会变为真实内容。</p>
+      {% endif %}
+    </div>
+
+    <div class="section-actions" style="margin-top:16px;">
+      <a class="btn btn-primary" href="{% url 'ink:list' %}">回到 Ink 列表</a>
+      <a class="btn btn-ghost" href="{% url 'pages:home' %}">回到 Home</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

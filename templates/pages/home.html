@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Home · MyBlogLife{% endblock %}
+
+{% block content %}
+<!-- =========================
+  HOME（L0 外层）
+  目标：先跑通布局与气质
+  后续：再接数据库/分层/访问码
+========================= -->
+
+<section class="hero">
+  <div class="container hero-inner">
+    <!-- 左：头像 + 简介 -->
+    <div class="hero-left">
+      <!-- 头像：先用 div 占位，后面换成 img -->
+      <div class="avatar" aria-label="avatar"></div>
+
+      <h1 class="hero-title">
+        你好，我是 <span class="accent">ZHUXIAOJUN</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        这里用来：自我介绍｜记录生活｜保存文件｜整理学习（Ink）
+      </p>
+
+      <!-- 行动按钮：先做静态导航 -->
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{% url 'ink:list' %}">进入 Ink（文章）</a>
+        <a class="btn btn-ghost" href="{% url 'pages:gallery' %}">看 Gallery</a>
+        <a class="btn btn-ghost" href="{% url 'pages:resources' %}">看 Resources</a>
+      </div>
+
+      <!-- 公开联系方式（L0）：只放你愿意公开的 -->
+      <div class="contact-card">
+        <div class="contact-row">
+          <span class="label">Email</span>
+          <span class="value">your_email@example.com</span>
+        </div>
+        <div class="contact-row">
+          <span class="label">SNS</span>
+          <span class="value">
+            <a href="#" target="_blank" rel="noreferrer">GitHub</a> /
+            <a href="#" target="_blank" rel="noreferrer">X</a>
+          </span>
+        </div>
+
+        <!-- 预留：后续分层后再显示更多联系方式 -->
+        {# L1/L2/L3 联系方式插槽：后续加 if user... #}
+      </div>
+    </div>
+
+    <!-- 右：站点提示卡片（可以让页面更“活泼”） -->
+    <div class="hero-right">
+      <div class="card">
+        <h3 class="card-title">Welcome</h3>
+        <p class="muted">
+          主页只展示最外层内容（L0）。之后会逐步升级访问层级与私密内容。
+        </p>
+        <div class="card-actions">
+          <a class="chip" href="{% url 'pages:about' %}">关于我</a>
+          <a class="chip" href="{% url 'ink:list' %}">最新文章</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Gallery 预览 -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Gallery Preview</h2>
+      <p class="muted">插画 · 宠物 · 运动（先做预览占位）</p>
+    </div>
+
+    <div class="grid">
+      <div class="tile">插画 1</div>
+      <div class="tile">插画 2</div>
+      <div class="tile">宠物 1</div>
+      <div class="tile">运动 1</div>
+    </div>
+
+    <div class="section-actions">
+      <a class="btn btn-ghost" href="{% url 'pages:gallery' %}">进入 Gallery</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- Ink（文章）预览：先写死 2~3 条，后面接数据库 -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Ink Preview</h2>
+      <p class="muted">IT 学习笔记 / 文章（主页预览 2~3 条）</p>
+    </div>
+
+    <div class="list">
+      <article class="post-card">
+        <h3 class="post-title">【示例】Django 模板继承：base / block / extends</h3>
+        <p class="muted">你可以在这里放一段摘要（2~3 行）。</p>
+      </article>
+
+      <article class="post-card">
+        <h3 class="post-title">【示例】PaperMod CSS 迁移到 Django 的路径</h3>
+        <p class="muted">记录踩坑点、目录结构、静态文件配置。</p>
+      </article>
+    </div>
+
+    <div class="section-actions">
+      <a class="btn btn-ghost" href="{% url 'ink:list' %}">进入 Ink</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- 动态：主页仅显示 2 条（先静态，后接 DB） -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Updates</h2>
+      <p class="muted">主页仅显示 2 条</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time">2026-01-20</div>
+        <div class="text">把 PaperMod 的结构拆进 Django，页面终于有样子了。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">2026-01-18</div>
+        <div class="text">先做最外层（L0），之后逐步升级分层内容。</div>
+      </div>
+    </div>
+
+    <div class="section-actions">
+      <a class="btn btn-ghost" href="#">更多动态（以后做）</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- Resources 入口：表格/教程以后做，这里先放入口 -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Resources</h2>
+      <p class="muted">资源分享（先做入口，后续做表格 + 教程页）</p>
+    </div>
+
+    <div class="card">
+      <p class="muted">
+        这里将放：学习资料链接、文件下载、教程图文（目前先占位）。
+      </p>
+      <div class="section-actions">
+        <a class="btn btn-primary" href="{% url 'pages:resources' %}">进入 Resources</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
