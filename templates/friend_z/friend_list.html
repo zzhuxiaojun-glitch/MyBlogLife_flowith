@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% load friend_tags %}
+{% block content %}
+
+<style>
+  /* —— 像素UI基础 —— */
+  .pz-wrap{ max-width:1100px; margin:0 auto; padding:18px; }
+  .pz-title{ font-size:26px; font-weight:800; letter-spacing:1px; margin:0 0 8px; }
+  .pz-sub{ opacity:.7; margin:0 0 16px; }
+
+  .pz-board{
+    border:4px solid #5b4b3a;
+    border-radius:14px;
+    background:#2b2730;
+    box-shadow: 0 6px 0 rgba(0,0,0,.25);
+    padding:16px;
+  }
+
+  .pz-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap:14px;
+  }
+
+  .pz-card{
+    border:3px solid #6d5b48;
+    border-radius:14px;
+    background: linear-gradient(#35303b, #2a2631);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.05);
+    padding:12px;
+  }
+
+  .pz-head{ display:flex; gap:12px; align-items:center; }
+  .pz-avatar{
+    width:86px; height:86px;
+    border:3px solid #6d5b48;
+    border-radius:12px;
+    background:#1f1b23;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .pz-avatar img{ width:100%; height:100%; object-fit:cover; image-rendering: pixelated; }
+  .pz-name{ font-weight:800; font-size:18px; color:#f3e6d4; margin:0; }
+  .pz-intro{ margin:4px 0 0; color:rgba(243,230,212,.8); font-size:13px; line-height:1.35; }
+
+  .pz-section{ margin-top:10px; }
+  .pz-section-title{
+    font-weight:800; font-size:12px; letter-spacing:.8px;
+    color:rgba(243,230,212,.85);
+    margin:0 0 6px;
+    text-transform:uppercase;
+  }
+
+  .pz-tags span{
+    display:inline-block;
+    padding:2px 8px;
+    border:2px solid rgba(243,230,212,.25);
+    border-radius:999px;
+    margin:2px 6px 0 0;
+    font-size:12px;
+    color:#f3e6d4;
+    background: rgba(255,255,255,.04);
+  }
+
+  /* —— 背包格子：数值图标化 —— */
+  .pz-stats{
+    display:grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap:8px;
+  }
+  .pz-stat{
+    border:2px solid rgba(243,230,212,.22);
+    border-radius:10px;
+    background: rgba(0,0,0,.18);
+    padding:8px 8px;
+    display:flex;
+    gap:8px;
+    align-items:center;
+    color:#f3e6d4;
+  }
+  .pz-stat .ico{
+    width:28px; height:28px;
+    border:2px solid rgba(243,230,212,.18);
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    background: rgba(255,255,255,.05);
+    font-size:14px;
+  }
+  .pz-stat .txt{ display:flex; flex-direction:column; line-height:1.05; }
+  .pz-stat .lab{ font-size:11px; opacity:.75; }
+  .pz-stat .val{ font-size:14px; font-weight:800; }
+
+  .pz-empty{ opacity:.7; color:#f3e6d4; }
+</style>
+
+<div class="pz-wrap">
+  <h1 class="pz-title">Friend_z</h1>
+  <p class="pz-sub">像素背包 UI（L0）。头像/属性都可后续替换与扩展。</p>
+
+  <div class="pz-board">
+    <div class="pz-grid">
+
+      {% for f in friends %}
+        <div class="pz-card">
+          <div class="pz-head">
+            <div class="pz-avatar">
+              {% if f.pixel_avatar %}
+                <img src="{{ f.pixel_avatar.url }}" alt="{{ f.name }}">
+              {% else %}
+                <span class="pz-empty">No Img</span>
+              {% endif %}
+            </div>
+            <div>
+              <p class="pz-name">{{ f.name }}</p>
+              <p class="pz-intro">{{ f.intro|default:"（暂无简介）" }}</p>
+            </div>
+          </div>
+
+          <div class="pz-section">
+            <p class="pz-section-title">Hobby</p>
+            <div class="pz-tags">
+              {% for t in f.hobby_tags %}
+                <span>{{ t }}</span>
+              {% empty %}
+                <span class="pz-empty">暂无</span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="pz-section">
+            <p class="pz-section-title">Personality</p>
+            <div class="pz-tags">
+              {% for t in f.personality_tags %}
+                <span>{{ t }}</span>
+              {% empty %}
+                <span class="pz-empty">暂无</span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="pz-section">
+            <p class="pz-section-title">Stats</p>
+
+            <div class="pz-stats">
+              {% if f.stats %}
+                {# 遍历字典：key,value #}
+                {% for k,v in f.stats.items %}
+                  <div class="pz-stat">
+                    <div class="ico">{% stat_icon k %}</div>
+                    <div class="txt">
+                      <div class="lab">{% stat_label k %}</div>
+                      <div class="val">{{ v }}</div>
+                    </div>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <span class="pz-empty">暂无数值</span>
+              {% endif %}
+            </div>
+
+          </div>
+        </div>
+      {% empty %}
+        <p class="pz-empty">还没有朋友数据。去 Admin 里先加几条。</p>
+      {% endfor %}
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

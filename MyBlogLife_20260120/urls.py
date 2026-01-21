@@ -23,4 +23,13 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("pages.urls")),
     path("", include("ink.urls")),
+    path("friend_z/", include("friend_z.urls")),
 ]
+
+
+# 开发环境下服务【媒体文件】
+from django.conf import settings
+from django.conf.urls.static import static
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
