@@ -7,32 +7,117 @@
   <div class="container">
     <div class="section-head">
       <h2>About</h2>
-      <p class="muted">关于我 & 关于这个网站</p>
+      <p class="muted">关于我 · 关于这个网站（L0 外层）</p>
     </div>
 
+    <!-- 1) 我是谁 -->
     <div class="card">
       <h3 class="card-title">我是谁</h3>
-      <p>
-        你好，我是 ZHUXIAOJUN。  
-        我在这里记录生活、学习过程，以及一些长期整理的内容。
+      <p style="margin:0;">
+        你好，我是 <b>ZHUXIAOJUN</b>。
+        目前在做一个长期可维护的个人站：用来记录生活、整理学习与保存分享资料。
+      </p>
+      <p class="muted" style="margin:10px 0 0;">
+        我喜欢把事情做得结构清晰、可持续迭代：先完成 L0（最外层），再逐步升级分层内容与功能。
       </p>
     </div>
 
+    <!-- 2) 这个网站用来做什么 -->
     <div class="card" style="margin-top:16px;">
       <h3 class="card-title">这个网站用来做什么</h3>
-      <p class="muted">
-        MyBlogLife 是一个长期使用的个人站点，主要包括：
-      </p>
-      <ul class="muted">
-        <li>📖 Ink：学习笔记与文章</li>
-        <li>🎨 Gallery：插画、宠物、运动等记录</li>
-        <li>📦 Resources：整理后的资源与链接</li>
+      <ul class="muted" style="margin:0; padding-left:18px;">
+        <li><b>Ink</b>：学习笔记 / 文章（偏 IT）</li>
+        <li><b>Gallery</b>：插画、宠物、运动等视觉记录</li>
+        <li><b>Resources</b>：整理后的资源链接与说明</li>
       </ul>
-      <p class="muted">
-        目前你看到的是最外层（L0）内容，后续会逐步升级更多层级。
+      <p class="muted" style="margin:10px 0 0;">
+        当前你看到的是 <b>L0 外层</b>。后续将逐步加入更深层内容（需要访问码/权限）。
       </p>
+
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="chip" href="{% url 'ink:list' %}">去 Ink 看文章</a>
+        <a class="chip" href="{% url 'pages:gallery' %}">去 Gallery</a>
+        <a class="chip" href="{% url 'pages:resources' %}">去 Resources</a>
+      </div>
     </div>
 
+    <!-- 3) IT 技能（新增重点） -->
+    <div class="card" style="margin-top:16px;">
+      <h3 class="card-title">IT 技能（L0 概览）</h3>
+
+      <!-- 技能摘要 -->
+      <p class="muted" style="margin-top:0;">
+        当前主攻方向：<b>Python/Django Web</b> · <b>AWS</b> · <b>数据库</b> · <b>基础前端</b>
+      </p>
+
+      <!-- 技能矩阵：用 chip 展示，清晰不浮夸 -->
+      <div style="display:grid; gap:12px; margin-top:12px;">
+        <div>
+          <div class="muted" style="font-size:12px; margin-bottom:8px;">后端</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="chip">Python</span>
+            <span class="chip">Django</span>
+            <span class="chip">ORM</span>
+            <span class="chip">基础 REST（规划中）</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="muted" style="font-size:12px; margin-bottom:8px;">云 & 部署</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="chip">AWS（入门→进阶）</span>
+            <span class="chip">IAM（基础）</span>
+            <span class="chip">EC2 / S3 / RDS（规划）</span>
+            <span class="chip">CloudWatch（规划）</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="muted" style="font-size:12px; margin-bottom:8px;">数据库</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="chip">MySQL</span>
+            <span class="chip">SQLite（当前开发）</span>
+            <span class="chip">SQL（基础）</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="muted" style="font-size:12px; margin-bottom:8px;">前端</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS（主题迁移/定制）</span>
+            <span class="chip">少量 JS</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="muted" style="font-size:12px; margin-bottom:8px;">工程工具</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="chip">Git / GitHub</span>
+            <span class="chip">PyCharm</span>
+            <span class="chip">VScode</span>
+            <span class="chip">IntelliJ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 证书 / 学习路径 -->
+      <div style="margin-top:14px;">
+        <div class="muted" style="font-size:12px; margin-bottom:8px;">证书 / 学习路径</div>
+        <ul class="muted" style="margin:0; padding-left:18px;">
+          <li>AWS Certified Cloud Practitioner（已取得 / 或计划中：你可自行改）</li>
+          <li>下一步：SAA / Django 项目完善 / AWS 上线公网访问</li>
+        </ul>
+      </div>
+
+      <!-- 技能证明：尽量轻量 -->
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="{% url 'ink:list' %}">看我的 Ink</a>
+        <a class="btn btn-ghost" href="#" target="_blank" rel="noreferrer">GitHub（公开）</a>
+      </div>
+    </div>
+
+    <!-- 4) 联系方式（公开） -->
     <div class="card" style="margin-top:16px;">
       <h3 class="card-title">联系方式（公开）</h3>
       <div class="contact-card">
@@ -41,13 +126,18 @@
           <span class="value">your_email@example.com</span>
         </div>
         <div class="contact-row">
-          <span class="label">GitHub</span>
+          <span class="label">SNS</span>
           <span class="value">
-            <a href="#" target="_blank">github.com/yourname</a>
+            <a href="#" target="_blank" rel="noreferrer">GitHub</a> /
+            <a href="#" target="_blank" rel="noreferrer">X</a>
           </span>
         </div>
       </div>
+      <p class="muted" style="margin:10px 0 0;">
+        （更私密的联系方式与内容会在后续分层中开放。）
+      </p>
     </div>
+
   </div>
 </section>
 {% endblock %}

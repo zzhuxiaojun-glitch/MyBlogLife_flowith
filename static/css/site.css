@@ -113,6 +113,10 @@ a:hover{ text-decoration: underline; }
 .hero-title{ margin: 10px 0 6px; font-size: 34px; line-height: 1.15; }
 .hero-subtitle{ margin: 0 0 14px; color: var(--muted); }
 .accent{ color: var(--primary); }
+/*.accent-60{*/
+/*    color: var(--primary);*/
+/*    font-size: 60% ;*/
+/*}*/
 .hero-actions{ display:flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
 
 .avatar{
