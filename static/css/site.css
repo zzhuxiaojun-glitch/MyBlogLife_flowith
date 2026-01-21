@@ -43,6 +43,18 @@ a:hover{ text-decoration: underline; }
 }
 
 /* 3) Header */
+
+/* 新增【返回主页logo图】：mybloglife-logo.png */
+.site-logo {
+  height: 40px;        /* 常见 header 高度 */
+  width: auto;
+  vertical-align: middle;
+}
+.site-title a {
+  display: inline-flex;
+  align-items: center;
+}
+
 .site-header{
   position: sticky; top: 0; z-index: 10;
   backdrop-filter: blur(10px);

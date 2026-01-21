@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'pages',
     'ink',
+    'friend_z'
 
 ]
 
@@ -114,12 +115,21 @@ USE_I18N = True
 
 USE_TZ = True
 
-
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = 'static/'
+
+# 让app能够调用【static】里的内容(.css/.img/.js)
+STATIC_URL = 'static/'  # static文件夹
 
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
+
+# 启用【媒体文件上传显示】（头像图要走这里）
+from pathlib import Path
+
+MEDIA_URL = "/media/"   # 定义用户【通过浏览器访问上传文件】的【URL前缀】。
+                        # 如：http://你的域名/media/avatar.jpg
+MEDIA_ROOT = BASE_DIR / "media"

@@ -1,17 +1,4 @@
-{#templates/pages/gallery.html#}
-{##}
-{#作用定位（L0）#}
-{#展示“我有这些内容”，而不是“一次性全给你看”#}
-{##}
-{#放什么？——#}
-{#分类说明#}
-{#少量预览#}
-{##}
-{#明确：这是外层预览#}
-
-{#引用base.html#}
 {% extends "base.html" %}
-
 
 {% block title %}Gallery · MyBlogLife{% endblock %}
 
@@ -20,31 +7,74 @@
   <div class="container">
     <div class="section-head">
       <h2>Gallery</h2>
-      <p class="muted">插画 · 宠物 · 运动 · 生活记录（L0 预览）</p>
+      <p class="muted">插画 · 宠物 · 日常（L0 预览）</p>
     </div>
 
     <div class="card">
       <p class="muted">
-        Gallery 用来保存一些视觉记录。  
-        这里展示的是最外层预览版本，更多内容会在后续分层中开放。
+        Gallery 用来保存一些视觉记录。这里展示的是最外层预览版本，
+        更多内容会在后续分层中开放。
       </p>
     </div>
 
-    <div class="grid" style="margin-top:16px;">
-      <div class="tile">插画 · Preview</div>
-      <div class="tile">插画 · Preview</div>
-      <div class="tile">宠物 · Preview</div>
-      <div class="tile">运动 · Preview</div>
+    <!-- 板块 1：插画·漫画 -->
+    <div class="card" style="margin-top:16px;">
+      <h3 class="card-title" style="margin-bottom:6px;">🎨 插画 · 漫画</h3>
+      <p class="muted" style="margin-top:0;">
+        主要放原创插画、漫画分镜、以及少量图片处理练习。L0 仅展示预览占位。
+      </p>
+
+      <div class="grid" style="margin-top:12px;">
+        <div class="tile">插画 · Preview</div>
+        <div class="tile">插画 · Preview</div>
+        <div class="tile">漫画 · Preview</div>
+        <div class="tile">图片处理 · Preview</div>
+      </div>
+
+      <!-- 未来：这里可以加“进入该分类”按钮 -->
+      <div class="section-actions" style="margin-top:14px;">
+        <a class="btn btn-ghost" href="#">进入「插画·漫画」（以后做）</a>
+      </div>
     </div>
 
+    <!-- 板块 2：宠物 -->
     <div class="card" style="margin-top:16px;">
-      <h3 class="card-title">分类说明</h3>
-      <ul class="muted">
-        <li>🎨 插画 / 漫画 / 图片处理</li>
-        <li>🐾 宠物记录</li>
-        <li>🏀 运动与日常</li>
-      </ul>
+      <h3 class="card-title" style="margin-bottom:6px;">🐾 宠物</h3>
+      <p class="muted" style="margin-top:0;">
+        记录宠物的日常、照片、可爱瞬间。L0 仅展示少量预览。
+      </p>
+
+      <div class="grid" style="margin-top:12px;">
+        <div class="tile">宠物 · Preview</div>
+        <div class="tile">宠物 · Preview</div>
+        <div class="tile">宠物 · Preview</div>
+        <div class="tile">宠物 · Preview</div>
+      </div>
+
+      <div class="section-actions" style="margin-top:14px;">
+        <a class="btn btn-ghost" href="#">进入「宠物」（以后做）</a>
+      </div>
     </div>
+
+    <!-- 板块 3：日常 -->
+    <div class="card" style="margin-top:16px;">
+      <h3 class="card-title" style="margin-bottom:6px;">🏀 日常 · 运动 · 可爱的人</h3>
+      <p class="muted" style="margin-top:0;">
+        运动、生活记录、偶尔的随手拍与小总结。L0 仅展示预览占位。
+      </p>
+
+      <div class="grid" style="margin-top:12px;">
+        <div class="tile">运动 · Preview</div>
+        <div class="tile">生活 · Preview</div>
+        <div class="tile">记录 · Preview</div>
+        <div class="tile">随手拍 · Preview</div>
+      </div>
+
+      <div class="section-actions" style="margin-top:14px;">
+        <a class="btn btn-ghost" href="#">进入「日常」（以后做）</a>
+      </div>
+    </div>
+
   </div>
 </section>
 {% endblock %}
