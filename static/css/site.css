@@ -226,3 +226,16 @@ a:hover{ text-decoration: underline; }
   .hero-inner{ grid-template-columns: 1fr; }
   .grid{ grid-template-columns: repeat(2, 1fr); }
 }
+
+.pz-locked{
+  opacity:.45;
+  filter: grayscale(1);
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,.04),
+    rgba(255,255,255,.04) 6px,
+    rgba(0,0,0,.05) 6px,
+    rgba(0,0,0,.05) 12px
+  );
+}
+

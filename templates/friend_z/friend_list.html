@@ -1,107 +1,243 @@
+{# =========================#}
+{#  Friend_z 列表页（像素 UI / 背包风）#}
+{#  路径：MyBlogLife_20260120/templates/friend_z/friend_list.html#}
+{##}
+{#  依赖：#}
+{#  1) base.html 存在并提供 block content#}
+{#  2) friend_z/templatetags/friend_tags.py 提供：#}
+{#     - stat_slots  (固定槽位顺序)#}
+{#     - stat_meta   (图标/label/desc)#}
+{#  3) Friend 模型里有字段：#}
+{#     - name, intro, pixel_avatar#}
+{#     - hobby_tags (JSON list), personality_tags (JSON list)#}
+{#     - stats (JSON dict)#}
+{#========================= #}
+
 {% extends "base.html" %}
 {% load friend_tags %}
 {% block content %}
 
 <style>
-  /* —— 像素UI基础 —— */
-  .pz-wrap{ max-width:1100px; margin:0 auto; padding:18px; }
-  .pz-title{ font-size:26px; font-weight:800; letter-spacing:1px; margin:0 0 8px; }
-  .pz-sub{ opacity:.7; margin:0 0 16px; }
+  /* =========================
+     A. 页面整体容器
+     ========================= */
+  .pz-wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:18px;
+  }
+  .pz-title{
+    font-size:26px;
+    font-weight:800;
+    letter-spacing:1px;
+    margin:0 0 8px;
+  }
+  .pz-sub{
+    opacity:.7;
+    margin:0 0 16px;
+  }
 
+  /* =========================
+     B. 外层“像素面板”
+     ========================= */
   .pz-board{
     border:4px solid #5b4b3a;
     border-radius:14px;
     background:#2b2730;
-    box-shadow: 0 6px 0 rgba(0,0,0,.25);
+    box-shadow:0 6px 0 rgba(0,0,0,.25);
     padding:16px;
   }
 
+  /* 卡片网格：每张朋友卡片 */
   .pz-grid{
     display:grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns:repeat(auto-fit, minmax(520px, 1fr)); /* ✅ 让单卡更宽 */
     gap:14px;
+    justify-content:start;  /* ✅ 空位往右，内容从左开始 */
   }
 
+  /* =========================
+     C. 单张朋友卡片
+     ========================= */
   .pz-card{
     border:3px solid #6d5b48;
     border-radius:14px;
-    background: linear-gradient(#35303b, #2a2631);
+    background:linear-gradient(#35303b, #2a2631);
     box-shadow: inset 0 0 0 2px rgba(255,255,255,.05);
-    padding:12px;
+    padding:14px;
   }
 
-  .pz-head{ display:flex; gap:12px; align-items:center; }
+  /* 头像+名字+简介 */
+  .pz-head{
+    display:flex;
+    gap:18px;              /* ✅ 头像变大后，gap 加大避免挤 */
+    align-items:center;
+  }
+
+  /* ✅ 头像加大：更能看清细节 */
   .pz-avatar{
-    width:86px; height:86px;
-    border:3px solid #6d5b48;
-    border-radius:12px;
+    width:400px;
+    height:300px;
+    border:4px solid #6d5b48;
+    border-radius:16px;
     background:#1f1b23;
-    display:flex; align-items:center; justify-content:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
     overflow:hidden;
+    flex: 0 0 auto;
   }
-  .pz-avatar img{ width:100%; height:100%; object-fit:cover; image-rendering: pixelated; }
-  .pz-name{ font-weight:800; font-size:18px; color:#f3e6d4; margin:0; }
-  .pz-intro{ margin:4px 0 0; color:rgba(243,230,212,.8); font-size:13px; line-height:1.35; }
+  .pz-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    image-rendering: pixelated; /* ✅ 像素图关键 */
+  }
 
-  .pz-section{ margin-top:10px; }
-  .pz-section-title{
-    font-weight:800; font-size:12px; letter-spacing:.8px;
+  /* ✅ 名字加大更显著 */
+  .pz-name{
+    font-weight:900;
+    font-size:50px;
+    letter-spacing:1px;
+    color:#f7d28c;          /* RPG 名字的金色感 */
+    margin:0;
+    line-height:1.1;
+    text-shadow:
+      0 2px 0 #3a2d1c,
+      0 0 6px rgba(0,0,0,.6);
+  }
+
+  .pz-intro{
+    margin:8px 0 0;
     color:rgba(243,230,212,.85);
-    margin:0 0 6px;
+    font-size:18px;
+    line-height:1.6;
+    max-width: 720px;
+  }
+
+  /* 空头像/空数据的占位 */
+  .pz-empty{
+    opacity:.7;
+    color:#f3e6d4;
+    font-size:13px;
+  }
+
+  /* =========================
+     D. 小标题 / 标签
+     ========================= */
+  .pz-section{
+    margin-top:12px;
+  }
+  .pz-section-title{
+    font-weight:900;
+    font-size:13px;
+    letter-spacing:1px;
+    color:rgba(243,230,212,.85);
+    margin:0 0 8px;
     text-transform:uppercase;
   }
 
   .pz-tags span{
     display:inline-block;
-    padding:2px 8px;
+    padding:4px 10px;
     border:2px solid rgba(243,230,212,.25);
     border-radius:999px;
-    margin:2px 6px 0 0;
-    font-size:12px;
+    margin:4px 8px 0 0;
+    font-size:13px;
     color:#f3e6d4;
     background: rgba(255,255,255,.04);
   }
 
-  /* —— 背包格子：数值图标化 —— */
+  /* =========================
+     E. Stats 背包格子区域
+     - 固定 3×4 = 12 格（由 STAT_SLOTS 决定）
+     - 有值：显示 icon / label / value
+     - 无值：显示锁定框
+     - tooltip：用 title（浏览器原生）
+     ========================= */
+
   .pz-stats{
     display:grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap:8px;
+    grid-template-columns:repeat(4, minmax(0,1fr)); /* ✅ 4列 => 3行 = 12格 */
+    gap:10px;
   }
+
+  /* 单个槽位 */
   .pz-stat{
     border:2px solid rgba(243,230,212,.22);
-    border-radius:10px;
+    border-radius:12px;
     background: rgba(0,0,0,.18);
-    padding:8px 8px;
+    padding:10px 10px;
     display:flex;
-    gap:8px;
+    gap:10px;
     align-items:center;
     color:#f3e6d4;
+    min-height: 54px;
   }
-  .pz-stat .ico{
-    width:28px; height:28px;
-    border:2px solid rgba(243,230,212,.18);
-    border-radius:8px;
-    display:flex; align-items:center; justify-content:center;
-    background: rgba(255,255,255,.05);
-    font-size:14px;
-  }
-  .pz-stat .txt{ display:flex; flex-direction:column; line-height:1.05; }
-  .pz-stat .lab{ font-size:11px; opacity:.75; }
-  .pz-stat .val{ font-size:14px; font-weight:800; }
 
-  .pz-empty{ opacity:.7; color:#f3e6d4; }
+  /* 槽位里的图标块 */
+  .pz-stat .ico{
+    width:34px;
+    height:34px;
+    border:2px solid rgba(243,230,212,.18);
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: rgba(255,255,255,.05);
+    font-size:16px;
+    flex: 0 0 auto;
+  }
+
+  /* 槽位里的文字 */
+  .pz-stat .txt{
+    display:flex;
+    flex-direction:column;
+    line-height:1.05;
+    min-width: 0;
+  }
+  .pz-stat .lab{
+    font-size:12px;
+    opacity:.78;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .pz-stat .val{
+    font-size:16px;
+    font-weight:900;
+  }
+
+  /* ✅ 锁定槽位：更像“不可用背包格” */
+  .pz-locked{
+    opacity:.45;
+    filter: grayscale(1);
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,.04),
+      rgba(255,255,255,.04) 6px,
+      rgba(0,0,0,.05) 6px,
+      rgba(0,0,0,.05) 12px
+    );
+  }
 </style>
+
 
 <div class="pz-wrap">
   <h1 class="pz-title">Friend_z</h1>
-  <p class="pz-sub">像素背包 UI（L0）。头像/属性都可后续替换与扩展。</p>
+  <p class="pz-sub">像素背包 UI（L0）。头像/标签/属性都来自数据库，可扩展。</p>
 
   <div class="pz-board">
     <div class="pz-grid">
 
+      {# =========================
+         循环：每个朋友一张卡
+         friends 由 views.py 传入
+      ========================= #}
       {% for f in friends %}
         <div class="pz-card">
+
+          {# ---------- 顶部：头像 + 名字 + 简介 ---------- #}
           <div class="pz-head">
             <div class="pz-avatar">
               {% if f.pixel_avatar %}
@@ -110,14 +246,16 @@
                 <span class="pz-empty">No Img</span>
               {% endif %}
             </div>
-            <div>
+
+            <div style="min-width:0;">
               <p class="pz-name">{{ f.name }}</p>
               <p class="pz-intro">{{ f.intro|default:"（暂无简介）" }}</p>
             </div>
           </div>
 
+          {# ---------- Hobby 标签 ---------- #}
           <div class="pz-section">
-            <p class="pz-section-title">Hobby</p>
+            <p class="pz-section-title">HOBBY</p>
             <div class="pz-tags">
               {% for t in f.hobby_tags %}
                 <span>{{ t }}</span>
@@ -127,8 +265,9 @@
             </div>
           </div>
 
+          {# ---------- Personality 标签 ---------- #}
           <div class="pz-section">
-            <p class="pz-section-title">Personality</p>
+            <p class="pz-section-title">PERSONALITY</p>
             <div class="pz-tags">
               {% for t in f.personality_tags %}
                 <span>{{ t }}</span>
@@ -138,27 +277,41 @@
             </div>
           </div>
 
+          {# ---------- Stats 背包：固定 12 格 ---------- #}
           <div class="pz-section">
-            <p class="pz-section-title">Stats</p>
+            <p class="pz-section-title">STATS</p>
 
             <div class="pz-stats">
-              {% if f.stats %}
-                {# 遍历字典：key,value #}
-                {% for k,v in f.stats.items %}
-                  <div class="pz-stat">
-                    <div class="ico">{% stat_icon k %}</div>
-                    <div class="txt">
-                      <div class="lab">{% stat_label k %}</div>
-                      <div class="val">{{ v }}</div>
-                    </div>
-                  </div>
-                {% endfor %}
-              {% else %}
-                <span class="pz-empty">暂无数值</span>
-              {% endif %}
-            </div>
 
+
+              {# stat_slots 来自 friend_tags.py，返回固定槽位顺序 #}
+                {% stat_slots as slots %}
+                {% for key in slots %}
+                  {% with meta=key|stat_meta %}
+                    {% if f.stats and key in f.stats %}
+                      <div class="pz-stat" title="{{ meta|dict_get:'desc' }}">
+                        <div class="ico">{{ meta|dict_get:'icon' }}</div>
+                        <div class="txt">
+                          <div class="lab">{{ meta|dict_get:'label' }}</div>
+                          <div class="val">{{ f.stats|dict_get:key }}</div>
+                        </div>
+                      </div>
+                    {% else %}
+                      <div class="pz-stat pz-locked" title="尚未解锁">
+                        <div class="ico">🔒</div>
+                        <div class="txt">
+                          <div class="lab">LOCKED</div>
+                          <div class="val">--</div>
+                        </div>
+                      </div>
+                    {% endif %}
+                  {% endwith %}
+                {% endfor %}
+
+
+            </div>
           </div>
+
         </div>
       {% empty %}
         <p class="pz-empty">还没有朋友数据。去 Admin 里先加几条。</p>
