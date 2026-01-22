@@ -132,4 +132,4 @@ from pathlib import Path
 
 MEDIA_URL = "/media/"   # 定义用户【通过[浏览器]访问上传文件】的【URL前缀】。
                         # 如：http://你的域名/media/avatar.jpg
-MEDIA_ROOT = BASE_DIR / "media" #定义【上传文件在[服务器]上的实际存储路径】————"media/"文件夹
+MEDIA_ROOT = BASE_DIR / "media"     #定义【上传文件在[服务器]上的实际存储路径】————"media/"文件夹

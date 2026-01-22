@@ -1,73 +1,272 @@
+{#{% extends "base.html" %}#}
+{##}
+{#{% block title %}Ink · MyBlogLife{% endblock %}#}
+{##}
+{#{% block content %}#}
+{#<section class="section">#}
+{#  <div class="container">#}
+{#    <div class="section-head">#}
+{#      <!-- ② 标题：Ink 橙色 -->#}
+{#      <h2>笔记&文章 <span class="accent">Ink</span></h2>#}
+{#      <p class="muted">学习笔记与文章（L0 外层列表）</p>#}
+{#    </div>#}
+{##}
+
+{#  更新20260122：【改模板】————列表显示文章 + 附件下载；详情页支持 PDF 预览 #}
+{#    <div class="card">#}
+{#  {% if posts %}#}
+{#    <div class="post-list">#}
+{#      {% for p in posts %}#}
+{#        <article class="post-item">#}
+{#          <h3 style="margin:0 0 6px;">#}
+{#            <a href="{% url 'ink:detail' p.pk %}">{{ p.title }}</a>#}
+{#          </h3>#}
+{##}
+{#          {% if p.summary %}#}
+{#            <p class="muted" style="margin:0 0 6px;">{{ p.summary }}</p>#}
+{#          {% else %}#}
+{#            <p class="muted" style="margin:0 0 6px;">（暂无摘要）</p>#}
+{#          {% endif %}#}
+{##}
+{#          <p class="muted" style="font-size:12px;">#}
+{#            {{ p.created_at|date:"Y-m-d" }}#}
+{#            {% if p.attachment %}#}
+{#              · <a href="{{ p.attachment.url }}" download>下载附件</a>#}
+{#            {% endif %}#}
+{#          </p>#}
+{#        </article>#}
+{#      {% endfor %}#}
+{#    </div>#}
+{#  {% else %}#}
+{#    <p class="muted">还没有文章。请去 Admin 添加（支持上传 doc/pdf/excel）。</p>#}
+{#  {% endif %}#}
+{#</div>#}
+
+
+{##}
+{#    <!-- ① 板块 1：IT 学习笔记 -->#}
+{#    <div style="margin-top:18px;">#}
+{#      <h3 style="margin:0 0 10px;">IT 学习笔记</h3>#}
+{##}
+{#      <div class="list">#}
+{#        <article class="post-card">#}
+{#          <h3 class="post-title">#}
+{#            <a href="{% url 'ink:detail' 1 %}">Django 模板继承：base / block / extends</a>#}
+{#          </h3>#}
+{#          <p class="muted">快速理解 Django 模板结构，减少重复 HTML。</p>#}
+{#          <p class="muted" style="font-size:12px;">2026-01-20 · #Django</p>#}
+{#        </article>#}
+{##}
+{#        <article class="post-card">#}
+{#          <h3 class="post-title">#}
+{#            <a href="{% url 'ink:detail' 2 %}">PaperMod 迁移到 Django：static / templates 对照</a>#}
+{#          </h3>#}
+{#          <p class="muted">把主题里的 CSS/图片/HTML 拆出来放进 Django 项目。</p>#}
+{#          <p class="muted" style="font-size:12px;">2026-01-18 · #CSS #Theme</p>#}
+{#        </article>#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#    <!-- ① 板块 2：随笔 -->#}
+{#    <div style="margin-top:22px;">#}
+{#      <h3 style="margin:0 0 10px;">随笔</h3>#}
+{##}
+{#      <div class="list">#}
+{#        <article class="post-card">#}
+{#          <h3 class="post-title">#}
+{#            <a href="{% url 'ink:detail' 3 %}">个人站 L0 先上线：MVP 的拆分方法</a>#}
+{#          </h3>#}
+{#          <p class="muted">先做最外层页面，再逐步升级分层与私密内容。</p>#}
+{#          <p class="muted" style="font-size:12px;">2026-01-17 · #Plan</p>#}
+{#        </article>#}
+{##}
+{#        <!-- 你可以先留一个占位，后面再加 -->#}
+{#        <article class="post-card">#}
+{#          <h3 class="post-title">#}
+{#            <a href="{% url 'ink:detail' 999 %}">（占位）随笔标题</a>#}
+{#          </h3>#}
+{#          <p class="muted">随笔区用于生活感想 / 记录 / 复盘。</p>#}
+{#          <p class="muted" style="font-size:12px;">2026-01-xx · #Life</p>#}
+{#        </article>#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#    <div class="section-actions" style="margin-top:18px;">#}
+{#      <a class="btn btn-ghost" href="{% url 'pages:home' %}">回到 Home</a>#}
+{#    </div>#}
+{#  </div>#}
+{#</section>#}
+{#{% endblock %}#}
+
+
+
+
+
+<!-- =========================================================
+  Ink 列表页（L0 外层列表）：按板块分组显示
+  文件：templates/ink/list.html
+
+  依赖（必须满足）：
+  1) ink/views.py 的 ink_list 传入：
+     - it_posts   -> IT 学习笔记文章列表
+     - life_posts -> 随笔文章列表
+  2) InkPost 模型具备字段：
+     - title, summary, created_at, attachment（可选）
+========================================================= -->
+
 {% extends "base.html" %}
 
+{# 页面 title（浏览器 tab 标题） #}
 {% block title %}Ink · MyBlogLife{% endblock %}
 
 {% block content %}
 <section class="section">
   <div class="container">
+
+    <!-- =====================================================
+       A) 页面顶部标题区
+       - 你之前要求：标题「笔记&文章 Ink」，Ink 橙色
+    ====================================================== -->
     <div class="section-head">
-      <!-- ② 标题：Ink 橙色 -->
-      <h2>笔记&文章 <span class="accent">Ink</span></h2>
+        <h2>笔记&文章 <span class="accent"><a href="/ink/">>Ink</a></span></h2>
       <p class="muted">学习笔记与文章（L0 外层列表）</p>
     </div>
 
+    <!-- =====================================================
+       B) 页面说明（可保留/可删）
+    ====================================================== -->
     <div class="card">
-      <p class="muted">
-        这里是文章区（Ink）。目前是极简起步版：先跑通页面与风格，
-        后续会接数据库、标签、搜索与分页。
+      <p class="muted" style="margin:0;">
+        这里是 Ink（文章/笔记）。
+        <br>目前为 1.1版本：通过 Admin 添加文章，并可上传附件（doc/pdf/excel 等）。
+        <br>后续可升级：标签、搜索、分页、前台上传（配合login）。
       </p>
     </div>
 
-    <!-- ① 板块 1：IT 学习笔记 -->
+    <!-- =====================================================
+       C) 板块 1：IT 学习笔记
+       - ✅ 这里展示 it_posts
+       - ✅ 文章点标题进入详情页 ink:detail
+       - ✅ 有附件时显示「下载附件」
+    ====================================================== -->
     <div style="margin-top:18px;">
-      <h3 style="margin:0 0 10px;">IT 学习笔记</h3>
+      {# —— 板块标题（你现在页面上就有这种小标签样式） —— #}
+      <h3 class="chip" style="display:inline-block;border:2px solid #ff8a2a;padding:4px 10px;border-radius:8px;margin:0 0 12px;">
+        IT 学习笔记
+      </h3>
 
-      <div class="list">
-        <article class="post-card">
-          <h3 class="post-title">
-            <a href="{% url 'ink:detail' 1 %}">Django 模板继承：base / block / extends</a>
-          </h3>
-          <p class="muted">快速理解 Django 模板结构，减少重复 HTML。</p>
-          <p class="muted" style="font-size:12px;">2026-01-20 · #Django</p>
-        </article>
+      {# —— 板块内容：循环 it_posts —— #}
+      {% if it_posts %}
+        {% for p in it_posts %}
+          <div class="card" style="margin-bottom:12px;">
+            {# 文章标题：点进去进入详情页 #}
+            <h3 style="margin:0 0 8px;">
+              <a href="{% url 'ink:detail' p.pk %}">{{ p.title }}</a>
+            </h3>
 
-        <article class="post-card">
-          <h3 class="post-title">
-            <a href="{% url 'ink:detail' 2 %}">PaperMod 迁移到 Django：static / templates 对照</a>
-          </h3>
-          <p class="muted">把主题里的 CSS/图片/HTML 拆出来放进 Django 项目。</p>
-          <p class="muted" style="font-size:12px;">2026-01-18 · #CSS #Theme</p>
-        </article>
-      </div>
+            {# 文章摘要（summary 可空） #}
+            {% if p.summary %}
+              <p class="muted" style="margin:0 0 8px;">{{ p.summary }}</p>
+            {% else %}
+              <p class="muted" style="margin:0 0 8px;">（暂无摘要）</p>
+            {% endif %}
+
+            {# 底部信息：日期 + 附件下载 #}
+            <p class="muted" style="margin:0;font-size:12px;">
+              {{ p.created_at|date:"Y-m-d" }}
+              {% if p.attachment %}
+                · <a href="{{ p.attachment.url }}" download>下载附件</a>
+              {% endif %}
+            </p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="muted">暂无 IT学习笔记。</p>
+      {% endif %}
     </div>
 
-    <!-- ① 板块 2：随笔 -->
+    <!-- =====================================================
+       D) 板块 2：随笔
+       - ✅ 这里展示 life_posts
+       - 结构与 IT 学习笔记一致
+    ====================================================== -->
     <div style="margin-top:22px;">
-      <h3 style="margin:0 0 10px;">随笔</h3>
+      <h3 class="chip" style="display:inline-block;border:2px solid #ff8a2a;padding:4px 10px;border-radius:8px;margin:0 0 12px;">
+        随笔 · 日常
+      </h3>
 
-      <div class="list">
-        <article class="post-card">
-          <h3 class="post-title">
-            <a href="{% url 'ink:detail' 3 %}">个人站 L0 先上线：MVP 的拆分方法</a>
-          </h3>
-          <p class="muted">先做最外层页面，再逐步升级分层与私密内容。</p>
-          <p class="muted" style="font-size:12px;">2026-01-17 · #Plan</p>
-        </article>
+      {% if life_posts %}
+        {% for p in life_posts %}
+          <div class="card" style="margin-bottom:12px;">
+            <h3 style="margin:0 0 8px;">
+              <a href="{% url 'ink:detail' p.pk %}">{{ p.title }}</a>
+            </h3>
 
-        <!-- 你可以先留一个占位，后面再加 -->
-        <article class="post-card">
-          <h3 class="post-title">
-            <a href="{% url 'ink:detail' 999 %}">（占位）随笔标题</a>
-          </h3>
-          <p class="muted">随笔区用于生活感想 / 记录 / 复盘。</p>
-          <p class="muted" style="font-size:12px;">2026-01-xx · #Life</p>
-        </article>
-      </div>
+            {% if p.summary %}
+              <p class="muted" style="margin:0 0 8px;">{{ p.summary }}</p>
+            {% else %}
+              <p class="muted" style="margin:0 0 8px;">（暂无摘要）</p>
+            {% endif %}
+
+            <p class="muted" style="margin:0;font-size:12px;">
+              {{ p.created_at|date:"Y-m-d" }}
+              {% if p.attachment %}
+                · <a href="{{ p.attachment.url }}" download>下载附件</a>
+              {% endif %}
+            </p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="muted">暂无 随笔。</p>
+      {% endif %}
     </div>
 
-    <div class="section-actions" style="margin-top:18px;">
-      <a class="btn btn-ghost" href="{% url 'pages:home' %}">回到 Home</a>
+  <!-- =====================================================
+       E) 板块 3：【原创世界观】虫铸巴别塔
+       - ✅ 这里展示 life_posts
+       - 结构与 IT 学习笔记一致
+    ====================================================== -->
+    <div style="margin-top:22px;">
+      <h3 class="chip" style="display:inline-block;border:2px solid #ff8a2a;padding:4px 10px;border-radius:8px;margin:0 0 12px;">
+        【原创世界观】虫铸巴别塔
+      </h3>
+
+      {% if life_posts %}
+        {% for p in mushi_posts %}
+          <div class="card" style="margin-bottom:12px;">
+            <h3 style="margin:0 0 8px;">
+              <a href="{% url 'ink:detail' p.pk %}">{{ p.title }}</a>
+            </h3>
+
+            {% if p.summary %}
+              <p class="muted" style="margin:0 0 8px;">{{ p.summary }}</p>
+            {% else %}
+              <p class="muted" style="margin:0 0 8px;">（暂无摘要）</p>
+            {% endif %}
+
+            <p class="muted" style="margin:0;font-size:12px;">
+              {{ p.created_at|date:"Y-m-d" }}
+              {% if p.attachment %}
+                · <a href="{{ p.attachment.url }}" download>下载附件</a>
+              {% endif %}
+            </p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="muted">暂无 故事。</p>
+      {% endif %}
     </div>
+
+    <!-- =====================================================
+       N) （可选）后续扩展位：更多 / 分页 / 搜索
+       - 你之后想做「更多动态」类似逻辑，可在这里加按钮
+    ====================================================== -->
+    <!--
+    <div style="margin-top:20px;">
+      <a class="btn btn-ghost" href="#">查看更多</a>
+    </div>
+    -->
+
   </div>
 </section>
 {% endblock %}
