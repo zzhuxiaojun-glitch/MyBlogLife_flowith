@@ -22,12 +22,14 @@ def ink_list(request):
     it_posts = InkPost.objects.filter(section=InkPost.Section.IT) [:MAX_PER_SECTION]    # 过滤除了"IT" section的文章
     life_posts = InkPost.objects.filter(section=InkPost.Section.LIFE) [:MAX_PER_SECTION]  # 过滤除了"LIFE" section的文章
     mushi_posts = InkPost.objects.filter(section=InkPost.Section.MUSHI) [:MAX_PER_SECTION]
+    creature_posts = InkPost.objects.filter(section=InkPost.Section.CREATURES) [:MAX_PER_SECTION]
 
     # ▼这个 list.html 之所以能工作，必须保证 ink/views.py 是【分组传参】的版本。
     return render(request, "ink/list.html", {
         "it_posts": it_posts,   # 在 html模板 中可通过 {{ it_posts }} 访问 这里定义的【InkPost/it_posts】
         "life_posts": life_posts,   # 在 html模板 中可通过 {{ life_posts }} 访问 这里定义的【InkPost/life_posts】
         "mushi_posts": mushi_posts,
+        "creature_posts": creature_posts,
     })
 
 

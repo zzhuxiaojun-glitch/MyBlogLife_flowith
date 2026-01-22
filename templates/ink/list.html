@@ -257,6 +257,52 @@
       {% endif %}
     </div>
 
+  <!-- =====================================================
+       E) 板块 4：【乐园生物】图鉴
+       - ✅ 这里展示 life_posts
+       - 结构与 IT 学习笔记一致
+    ====================================================== -->
+    <div style="margin-top:22px;">
+      <h3 class="chip" style="display:inline-block;border:2px solid #ff8a2a;padding:4px 10px;border-radius:8px;margin:0 0 12px;">
+        【乐园生物】图鉴
+      </h3>
+
+      {% if life_posts %}
+        {% for p in creature_posts %}
+          <div class="card" style="margin-bottom:12px;">
+            <h3 style="margin:0 0 8px;">
+              <a href="{% url 'ink:detail' p.pk %}">{{ p.title }}</a>
+            </h3>
+
+            {% if p.summary %}
+              <p class="muted" style="margin:0 0 8px;">{{ p.summary }}</p>
+            {% else %}
+              <p class="muted" style="margin:0 0 8px;">（暂无摘要）</p>
+            {% endif %}
+
+            <p class="muted" style="margin:0;font-size:12px;">
+              {{ p.created_at|date:"Y-m-d" }}
+
+
+{#              {% if p.attachment %}#}
+{#                · <a href="{{ p.attachment.url }}" download>下载附件</a>#}
+{#              {% endif %}#}
+
+              {% if friend.creature_url %}
+                <a href="{{ friend.creature_url }}" target="_blank" rel="noopener noreferrer">
+                查看【图鉴URL导航】
+                </a>
+              {% endif %}
+
+
+            </p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="muted">暂无《活物》。</p>
+      {% endif %}
+    </div>
+
     <!-- =====================================================
        N) （可选）后续扩展位：更多 / 分页 / 搜索
        - 你之后想做「更多动态」类似逻辑，可在这里加按钮
