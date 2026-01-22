@@ -4,12 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="15cdb14a-5204-46df-9cf1-9e1b95be03b4" name="更改" comment="20260122_1527_L0+ImproveInk:upload">
+    <list default="true" id="15cdb14a-5204-46df-9cf1-9e1b95be03b4" name="更改" comment="20260122_1630_L0+ImproveInk:CREATURES">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ink/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/ink/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ink/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/ink/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/site.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/site.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/ink/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/ink/list.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -133,7 +132,7 @@
       <workItem from="1768953765573" duration="23912000" />
       <workItem from="1769003268912" duration="2971000" />
       <workItem from="1769008296518" duration="1561000" />
-      <workItem from="1769040081280" duration="17192000" />
+      <workItem from="1769040081280" duration="19578000" />
     </task>
     <task id="LOCAL-00001" summary="20260120_1608_commit">
       <option name="closed" value="true" />
@@ -199,7 +198,15 @@
       <option name="project" value="LOCAL" />
       <updated>1769063283439</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="20260122_1630_L0+ImproveInk:CREATURES">
+      <option name="closed" value="true" />
+      <created>1769067071674</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1769067071674</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -212,6 +219,7 @@
     <MESSAGE value="20260121_1706_L0+AddFriend_z" />
     <MESSAGE value="20260122_0039_L0+ImproveFriend_z" />
     <MESSAGE value="20260122_1527_L0+ImproveInk:upload" />
-    <option name="LAST_COMMIT_MESSAGE" value="20260122_1527_L0+ImproveInk:upload" />
+    <MESSAGE value="20260122_1630_L0+ImproveInk:CREATURES" />
+    <option name="LAST_COMMIT_MESSAGE" value="20260122_1630_L0+ImproveInk:CREATURES" />
   </component>
 </project>

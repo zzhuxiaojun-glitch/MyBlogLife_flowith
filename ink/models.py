@@ -15,7 +15,7 @@ class InkPost(models.Model):    # create TABLE InkPost
         IT = "IT", "IT 学习笔记"
         LIFE = "LIFE", "随笔"
         MUSHI = "MUSHI","【原创世界观】虫铸巴别塔"
-        CREATURES = "CREATURES","【乐园生物】图鉴"
+        CREATURE = "CREATURES","【乐园生物】图鉴"
         # 解释：
         #  IT        : 在代码中使用的【常量名】（如 Section.IT）
         #  "IT"      : 实际【存储在数据库中的值】————value

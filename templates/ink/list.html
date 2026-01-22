@@ -231,7 +231,7 @@
         【原创世界观】虫铸巴别塔
       </h3>
 
-      {% if life_posts %}
+      {% if mushi_posts %}
         {% for p in mushi_posts %}
           <div class="card" style="margin-bottom:12px;">
             <h3 style="margin:0 0 8px;">
@@ -267,11 +267,13 @@
         【乐园生物】图鉴
       </h3>
 
-      {% if life_posts %}
+      {% if creature_posts %}
         {% for p in creature_posts %}
           <div class="card" style="margin-bottom:12px;">
+{#              ↑ 卡片样式#}
             <h3 style="margin:0 0 8px;">
-              <a href="{% url 'ink:detail' p.pk %}">{{ p.title }}</a>
+{#                ↑ h3=title 样式#}
+              <a href="{{ p.creature_url }}" target="_blank" rel="noopener noreferrer">{{ p.title }}</a>
             </h3>
 
             {% if p.summary %}
