@@ -1,37 +1,48 @@
 /* =========
-   site.css (L0 起步版)
-   风格：暖橘、清晰、活泼但不乱
-   未来接 PaperMod：保留变量区 + 结构类名尽量通用
+   site.css (Paper / Old Serif 版)
+   风格目标：米黄色纸张纹理 + 旧书目录感 + 温暖但高级
    ========= */
 
-/* 1) 主题变量：以后接 PaperMod 时，你可以只改这一段或直接停用此文件 */
 :root{
-  --bg: #fffaf5;          /* 温暖底色 */
-  --surface: #ffffff;     /* 卡片底 */
-  --text: #1f2937;        /* 主文字 */
-  --muted: #6b7280;       /* 次文字 */
-  --border: rgba(31,41,55,.10);
+  /* 纸张基色 */
+  --paper: #f3ede2;
+  --paper-2: #efe6d6;
 
-  /* 橘色主色：暖暖可靠 */
-  --primary: #f97316;     /* orange-500 */
-  --primary-2: #fb923c;   /* orange-400 */
-  --ring: rgba(249,115,22,.30);
+  /* 文字与线条 */
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --border: rgba(31,41,55,.14);
+
+  /* 点缀色（你原来的暖橘保留一点点） */
+  --primary: #d97706;     /* 更沉稳的琥珀橘 */
+  --primary-2: #f59e0b;
+  --ring: rgba(217,119,6,.22);
 
   --radius: 16px;
-  --shadow: 0 12px 30px rgba(17,24,39,.08);
-  --shadow-soft: 0 8px 18px rgba(17,24,39,.06);
+  --shadow: 0 14px 34px rgba(17,24,39,.10);
+  --shadow-soft: 0 10px 22px rgba(17,24,39,.08);
+
+  /* ✅ Old Style Serif 字体栈 */
+  --font-serif: "EB Garamond","Noto Serif SC","Noto Serif JP",serif;
 }
 
-/* 2) 基础排版 */
 *{ box-sizing: border-box; }
 html,body{ margin:0; padding:0; }
+
 body{
-  background: radial-gradient(1000px 500px at 15% 0%, rgba(249,115,22,.10), transparent 60%),
-              radial-gradient(900px 500px at 85% 10%, rgba(251,146,60,.10), transparent 60%),
-              var(--bg);
-  color: var(--text);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", Arial, sans-serif;
-  line-height: 1.6;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  line-height: 1.7;
+
+  /* ✅ 纸张背景：纹理图 + 轻微渐变（无图也能看） */
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(900px 500px at 20% 0%, rgba(217,119,6,.08), transparent 60%),
+    radial-gradient(900px 500px at 80% 10%, rgba(245,158,11,.06), transparent 55%),
+    url("../images/paper-texture.png");
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: auto, auto, 900px auto;
+  background-attachment: fixed;
 }
 
 a{ color: inherit; text-decoration: none; }
@@ -42,48 +53,45 @@ a:hover{ text-decoration: underline; }
   margin: 0 auto;
 }
 
-/* 3) Header */
-
-/* 新增【返回主页logo图】：mybloglife-logo.png */
-.site-logo {
-  height: 40px;        /* 常见 header 高度 */
-  width: auto;
-  vertical-align: middle;
-}
-.site-title a {
-  display: inline-flex;
-  align-items: center;
-}
-
+/* ========== Header ========== */
 .site-header{
   position: sticky; top: 0; z-index: 10;
   backdrop-filter: blur(10px);
-  background: rgba(255,250,245,.80);
+  background: rgba(243,237,226,.78);
   border-bottom: 1px solid var(--border);
 }
+
 .header-inner{
   display:flex; align-items:center; justify-content:space-between;
   padding: 14px 0;
   gap: 16px;
 }
+
 .brand{
-  /*font-size: 30px;*/
   font-weight: 800;
-  letter-spacing: .2px;
+  letter-spacing: .8px;
+  font-size: 18px;
 }
+
 .nav{ display:flex; gap: 14px; flex-wrap: wrap; }
-.nav a{ padding: 8px 10px; border-radius: 10px; }
-.nav a:hover{ background: rgba(249,115,22,.10); text-decoration: none; }
+.nav a{
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.nav a:hover{
+  background: rgba(217,119,6,.08);
+  text-decoration: none;
+}
+
 .header-actions{ display:flex; gap: 10px; }
 
-/* 4) Buttons / Chips */
+/* ========== Buttons / Chips ========== */
 .btn{
   display:inline-flex; align-items:center; justify-content:center;
   padding: 10px 14px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: none;
+  background: rgba(255,255,255,.55);
   font-weight: 650;
 }
 .btn:hover{
@@ -95,7 +103,7 @@ a:hover{ text-decoration: underline; }
   border-color: transparent;
   background: linear-gradient(135deg, var(--primary), var(--primary-2));
   color: white;
-  box-shadow: 0 10px 20px rgba(249,115,22,.18);
+  box-shadow: 0 12px 22px rgba(217,119,6,.18);
 }
 .btn-ghost{
   background: transparent;
@@ -105,67 +113,124 @@ a:hover{ text-decoration: underline; }
   padding: 8px 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(255,255,255,.65);
+  background: rgba(255,255,255,.55);
 }
-.chip:hover{ text-decoration:none; border-color: rgba(249,115,22,.35); }
+.chip:hover{ text-decoration:none; border-color: rgba(217,119,6,.30); }
 
-/* 5) Main layout */
+/* ========== Main layout ========== */
 .site-main{ padding: 26px 0 40px; }
 .section{ padding: 28px 0; }
-.section-head h2{ margin: 0 0 6px; }
+.section-head h2{
+  margin: 0 0 6px;
+  letter-spacing: .6px;
+}
 .muted{ color: var(--muted); }
 
-/* 6) Hero */
-.hero{ padding: 22px 0 12px; }
-.hero-inner{
-  display:grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 18px;
-}
-.hero-left, .hero-right{ min-width: 0; }
-.hero-title{ margin: 10px 0 6px; font-size: 34px; line-height: 1.15; }
-.hero-subtitle{ margin: 0 0 14px; color: var(--muted); }
-.accent{ color: var(--primary); }
-/*.accent-60{*/
-/*    color: var(--primary);*/
-/*    font-size: 60% ;*/
-/*}*/
-.hero-actions{ display:flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
-
-.avatar{
-  width: 84px; height: 84px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, rgba(249,115,22,.20), rgba(251,146,60,.20));
-  border: 1px solid rgba(249,115,22,.25);
-  box-shadow: var(--shadow-soft);
-}
-
-/* 7) Card */
+/* ========== Card ========== */
 .card{
-  background: rgba(255,255,255,.82);
+  background: rgba(255,255,255,.62);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 16px;
 }
-.card-title{ margin: 0 0 8px; }
+.card-title{ margin: 0 0 8px; letter-spacing: .6px; }
 .card-actions{ display:flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+.accent{ color: var(--primary); }
+
+/* ========== Home Banner（你需求②会用） ========== */
+.home-banner{ padding: 18px 0 8px; }
+
+.banner-wrap{
+  border: 2px solid rgba(31,41,55,.25);
+  border-radius: 18px;
+  background: rgba(255,255,255,.35);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.banner-inner{
+  display:grid;
+  grid-template-columns: 1.1fr 1.4fr .9fr;
+  gap: 18px;
+  padding: 18px;
+  align-items: stretch;
+}
+
+.banner-art{
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(31,41,55,.18);
+  background: rgba(255,255,255,.35);
+  min-height: 220px;
+}
+.banner-art img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display:block;
+}
+
+.banner-title{
+  margin: 0;
+  font-size: 56px;
+  line-height: 1.0;
+  letter-spacing: 1px;
+}
+.banner-subtitle{
+  margin: 8px 0 14px;
+  color: var(--muted);
+}
+
+.banner-actions{ display:flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
 
 .contact-card{
   margin-top: 14px;
   padding: 14px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: rgba(255,255,255,.65);
+  background: rgba(255,255,255,.52);
 }
-.contact-row{
-  display:flex; gap: 10px;
-  padding: 6px 0;
-}
+.contact-row{ display:flex; gap: 10px; padding: 6px 0; }
 .contact-row .label{ width: 92px; color: var(--muted); }
 .contact-row .value a{ color: var(--primary); }
 
-/* 8) Grid tiles (Gallery preview) */
+/* ========== Scenes Grid（你需求②会用） ========== */
+.scene-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+.scene-card{
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.55);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+.scene-img{
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: rgba(0,0,0,.06);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: rgba(31,41,55,.55);
+  font-size: 14px;
+}
+.scene-card h3{
+  margin: 10px 12px 4px;
+  font-size: 16px;
+}
+.scene-card p{
+  margin: 0 12px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ========== 其他你原本用到的结构（保留） ========== */
 .grid{
   display:grid;
   grid-template-columns: repeat(4, 1fr);
@@ -176,30 +241,28 @@ a:hover{ text-decoration: underline; }
   min-height: 92px;
   border-radius: 14px;
   border: 1px solid var(--border);
-  background: rgba(255,255,255,.75);
+  background: rgba(255,255,255,.55);
   display:flex; align-items:center; justify-content:center;
   box-shadow: var(--shadow-soft);
 }
 .tile:hover{ transform: translateY(-1px); }
 
-/* 9) Post list cards (Ink preview) */
 .list{ display:grid; gap: 12px; margin-top: 12px; }
 .post-card{
   padding: 14px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: rgba(255,255,255,.78);
+  background: rgba(255,255,255,.55);
   box-shadow: var(--shadow-soft);
 }
 .post-title{ margin: 0 0 6px; }
 
-/* 10) Timeline */
 .timeline{ display:grid; gap: 10px; margin-top: 12px; }
 .timeline-item{
   padding: 12px 14px;
   border-radius: 14px;
   border: 1px solid var(--border);
-  background: rgba(255,255,255,.70);
+  background: rgba(255,255,255,.55);
 }
 .timeline-item .time{
   font-size: 12px;
@@ -207,7 +270,6 @@ a:hover{ text-decoration: underline; }
   margin-bottom: 6px;
 }
 
-/* 11) Footer */
 .site-footer{
   border-top: 1px solid var(--border);
   padding: 18px 0;
@@ -222,21 +284,61 @@ a:hover{ text-decoration: underline; }
 }
 .footer-links{ display:flex; gap: 12px; }
 
-/* 12) Responsive */
-@media (max-width: 920px){
-  .hero-inner{ grid-template-columns: 1fr; }
+/* ========== Responsive ========== */
+@media (max-width: 980px){
+  .banner-inner{ grid-template-columns: 1fr; }
+  .scene-grid{ grid-template-columns: repeat(2, 1fr); }
   .grid{ grid-template-columns: repeat(2, 1fr); }
+  .banner-title{ font-size: 44px; }
 }
 
-.pz-locked{
-  opacity:.45;
-  filter: grayscale(1);
-  background: repeating-linear-gradient(
-    45deg,
-    rgba(255,255,255,.04),
-    rgba(255,255,255,.04) 6px,
-    rgba(0,0,0,.05) 6px,
-    rgba(0,0,0,.05) 12px
-  );
+
+/* ===== Lightbox ===== */
+
+.pz-avatar-img {
+  cursor: zoom-in;
+  transition: transform .2s ease;
 }
 
+.pz-avatar-img:hover {
+  transform: scale(1.04);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease;
+  z-index: 9999;
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-img {
+  max-width: 85%;
+  max-height: 85%;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  font-size: 42px;
+  color: white;
+  cursor: pointer;
+  transition: opacity .2s ease;
+}
+
+.lightbox-close:hover {
+  opacity: .6;
+}

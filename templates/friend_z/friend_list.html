@@ -227,6 +227,8 @@
   <h1 class="pz-title">Friend_z</h1>
   <p class="pz-sub">像素背包 UI（L0）。头像/标签/属性都来自数据库，可扩展。</p>
 
+{#  {% include "partials/_friend_meng_card.html" %}#}
+
   <div class="pz-board">
     <div class="pz-grid">
 
@@ -245,7 +247,15 @@
           <div class="pz-head">
             <div class="pz-avatar">
               {% if f.pixel_avatar %}
-                <img src="{{ f.pixel_avatar.url }}" alt="{{ f.name }}">
+{#                  加个框来的#}
+                <div class="pz-avatar-wrapper">
+                    <img
+                    src="{{ f.pixel_avatar.url }}"
+                    alt="{{ f.name }}"
+                    class="pz-avatar-img"
+                    data-full="{{ f.pixel_avatar.url }}"
+                    >
+                </div>
               {% else %}
                 <span class="pz-empty">No Img</span>
               {% endif %}
@@ -324,5 +334,41 @@
     </div>
   </div>
 </div>
+
+    <!-- 🔍 Lightbox -->
+<div id="lightbox" class="lightbox">
+  <span class="lightbox-close">&times;</span>
+  <img class="lightbox-img" id="lightbox-img">
+</div>
+
+<script>
+  const images = document.querySelectorAll('.pz-avatar-img');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const closeBtn = document.querySelector('.lightbox-close');
+
+  images.forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.dataset.full;
+      lightbox.classList.add('active');
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    lightbox.classList.remove('active');
+  });
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove('active');
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      lightbox.classList.remove('active');
+    }
+  });
+</script>
 
 {% endblock %}

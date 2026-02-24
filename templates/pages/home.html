@@ -1,81 +1,116 @@
-
-
-
-
-
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Home · MyBlogLife{% endblock %}
 
 {% block content %}
-<!-- =========================
-  HOME（L0 外层）
-  目标：先跑通布局与气质
-  后续：再接数据库/分层/访问码
-========================= -->
 
-<section class="hero">
-  <div class="container hero-inner">
-    <!-- 左：头像 + 简介 -->
-    <div class="hero-left">
-      <!-- 头像：先用 div 占位，后面换成 img -->
-      <div class="avatar" aria-label="avatar"></div>
+<!-- ✅ Banner（蓝框那块） -->
+<section class="home-banner">
+  <div class="container">
+    <div class="banner-wrap">
+      <div class="banner-inner">
 
-      <h1 class="hero-title">
-        你好，我是 <span class="accent">朱暁駿</span>
-          <span style ="color: #ff9958; font-size: 60%;"> ZHUXIAOJUN </span>
-
-      </h1>
-
-      <p class="hero-subtitle">
-        这里用来：自我介绍｜记录生活｜保存文件｜整理学习（Ink）
-      </p>
-
-      <!-- 行动按钮：先做静态导航 -->
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="{% url 'ink:list' %}">进入 Ink（文章）</a>
-        <a class="btn btn-ghost" href="{% url 'pages:gallery' %}">看 Gallery</a>
-        <a class="btn btn-ghost" href="{% url 'pages:resources' %}">看 Resources</a>
-      </div>
-
-      <!-- 公开联系方式（L0）：只放你愿意公开的 -->
-      <div class="contact-card">
-        <div class="contact-row">
-          <span class="label">Email</span>
-          <span class="value"> zzhuxiaojun@gmail.com</span>
-        </div>
-        <div class="contact-row">
-          <span class="label">SNS</span>
-          <span class="value">
-            <a href="https://github.com/zzhuxiaojun-glitch" target="_blank" rel="noreferrer">GitHub</a> /
-            <a href="https://x.com/mushiki08" target="_blank" rel="noreferrer">X</a> /
-            <a href="https://www.pixiv.net/users/13711778" target="_blank" rel="noreferrer">Pixiv</a> /
-
-          </span>
+        <!-- 左：Banner图 -->
+        <div class="banner-art" aria-label="banner image">
+          <!-- 这里放你的头图 -->
+          <!-- 放置路径建议：static/images/banner-herb-hut.jpg -->
+          <img src="{% static 'images/banner-herb-hut.jpg' %}" alt="安心药草小屋 Banner（占位）">
         </div>
 
-        <!-- 预留：后续分层后再显示更多联系方式 -->
-        {# L1/L2/L3 联系方式插槽：后续加 if user... #}
-      </div>
-    </div>
+        <!-- 中：标题与简介 -->
+        <div>
+          <h1 class="banner-title">
+            <span style="color:#0ea5e9;">My</span>BlogLife
+          </h1>
 
-    <!-- 右：站点提示卡片（可以让页面更“活泼”） -->
-    <div class="hero-right">
-      <div class="card">
-        <h3 class="card-title">Welcome</h3>
-        <p class="muted">
-          主页只展示最外层内容（L0）。之后会逐步升级访问层级与私密内容。
-        </p>
-        <div class="card-actions">
-          <a class="chip" href="{% url 'pages:about' %}">关于我</a>
-          <a class="chip" href="{% url 'ink:list' %}">最新文章</a>
+          <h2 style="margin:10px 0 6px; font-size: 28px; line-height: 1.1;">
+            你好，我是 <span class="accent">yoyosays</span>
+            <span style="color:#d97706; font-size: 60%;"> (饿了,想吃点) </span>
+          </h2>
+
+          <p class="banner-subtitle">
+            这里用来：自我介绍｜记录生活｜保存文件｜整理学习（Ink）
+          </p>
+
+          <div class="banner-actions">
+            <a class="btn btn-primary" href="{% url 'ink:list' %}">进入 Ink（文章）</a>
+            <a class="btn btn-ghost" href="{% url 'pages:gallery' %}">看 Gallery</a>
+            <a class="btn btn-ghost" href="{% url 'pages:resources' %}">看 Resources</a>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-row">
+              <span class="label">Email</span>
+              <span class="value"> zzhuxiaojun@gmail.com</span>
+            </div>
+            <div class="contact-row">
+              <span class="label">SNS</span>
+              <span class="value">
+                <a href="https://github.com/zzhuxiaojun-glitch" target="_blank" rel="noreferrer">GitHub</a> /
+                <a href="https://x.com/mushiki08" target="_blank" rel="noreferrer">X</a> /
+                <a href="https://www.pixiv.net/users/13711778" target="_blank" rel="noreferrer">Pixiv</a> /
+              </span>
+            </div>
+          </div>
         </div>
+
+        <!-- 右：Welcome卡 -->
+        <div>
+          <div class="card">
+            <h3 class="card-title">Welcome</h3>
+            <p class="muted">
+              主页只展示最外层内容（L0）。之后会逐步升级访问层级与私密内容。
+            </p>
+            <div class="card-actions">
+              <a class="chip" href="{% url 'pages:about' %}">关于我</a>
+              <a class="chip" href="{% url 'ink:list' %}">最新文章</a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
 </section>
 
+<!-- ✅ 环境背景图占位区（厨房/花园/药浴温泉/自动贩卖机） -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>安心药草小屋 · 场景</h2>
+      <p class="muted">先用占位。你之后把 MJ 图放进 static/images/ 里替换即可。</p>
+    </div>
 
+    <div class="scene-grid">
+      <div class="scene-card">
+        <div class="scene-img">这里放【厨房】图片</div>
+        <h3>厨房</h3>
+        <p>木制碗盆与香草香气，猫饭奶奶的拿手料理。</p>
+      </div>
+
+      <div class="scene-card">
+        <div class="scene-img">这里放【药草花园】图片</div>
+        <h3>药草花园</h3>
+        <p>温室与露天花圃，夜里有微光魔法苔藓。</p>
+      </div>
+
+      <div class="scene-card">
+        <div class="scene-img">这里放【药浴石头温泉】图片</div>
+        <h3>药浴石头温泉</h3>
+        <p>药草蒸汽与石头池，舒缓疲劳与心绪。</p>
+      </div>
+
+      <div class="scene-card">
+        <div class="scene-img">这里放【魔法自动贩卖机】图片</div>
+        <h3>魔法自动贩卖机</h3>
+        <p>卖药草气泡饮，用“药草院院卡点数”购买。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 下面这些：你原来的区块我先保留（不动） -->
 <!-- Gallery 预览 -->
 <section class="section">
   <div class="container">
@@ -97,8 +132,7 @@
   </div>
 </section>
 
-
-<!-- Ink（文章）预览：先写死 2~3 条，后面接数据库 -->
+<!-- Ink 预览 -->
 <section class="section">
   <div class="container">
     <div class="section-head">
@@ -124,8 +158,7 @@
   </div>
 </section>
 
-
-<!-- 动态：主页仅显示 2 条（先静态，后接 DB） -->
+<!-- Updates -->
 <section class="section">
   <div class="container">
     <div class="section-head">
@@ -150,8 +183,7 @@
   </div>
 </section>
 
-
-<!-- Resources 入口：表格/教程以后做，这里先放入口 -->
+<!-- Resources 入口 -->
 <section class="section">
   <div class="container">
     <div class="section-head">

@@ -10,11 +10,17 @@
   <title>{% block title %}MyBlogLife{% endblock %}</title>
 
   <!-- 3) 全站 CSS：你后面接 PaperMod 就改这里 -->
-  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+ <!-- ✅ Old Style Serif：英文用 EB Garamond；中日用 Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
   <!-- 4) 子页面额外 CSS 的插槽（可选） -->
   {% block extra_css %}{% endblock %}
 </head>
+
+
 
 <body>
   <!-- 5) 头部导航：抽成 partial，复用 -->

@@ -39,7 +39,8 @@ class InkPost(models.Model):    # create TABLE InkPost
         validators=[
             FileExtensionValidator(
                 allowed_extensions=[
-                    # Word
+                    # 文本
+                    "md",   # markdown是最好的【上传文件后，在网页就可以浏览图文】的文件格式！
                     "doc", "docx",
                     # PDF
                     "pdf",
