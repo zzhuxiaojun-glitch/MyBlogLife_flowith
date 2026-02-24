@@ -342,3 +342,72 @@ a:hover{ text-decoration: underline; }
 .lightbox-close:hover {
   opacity: .6;
 }
+
+
+
+
+
+
+/* ===== 西幻牛皮缝边按钮（仅 Home Ink 按钮） ===== */
+
+.leather-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 12px 22px;
+
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: .6px;
+
+  color: #f8f3e7;                /* 淡米色字 */
+  text-decoration: none;
+
+  /* 牛皮底色：深棕渐变 */
+  background-image:
+  linear-gradient(180deg,#7a4e2d,#5a3a22),
+  url("../images/paper-texture.png");
+background-blend-mode: multiply;
+background-size: cover;
+
+  border-radius: 16px;
+
+  /* 深棕边框 */
+  border: 3px solid #3b2416;
+
+  /* 立体感 */
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.08),
+    inset 0 -4px 8px rgba(0,0,0,.35),
+    0 10px 20px rgba(0,0,0,.25);
+
+  position: relative;
+  transition: all .18s ease;
+}
+
+/* 缝线效果 */
+.leather-btn::after{
+  content:"";
+  position:absolute;
+  inset: 6px;
+  border-radius: 10px;
+  border: 2px dashed rgba(240,220,180,.45);
+  pointer-events:none;
+}
+
+/* 悬浮效果 */
+.leather-btn:hover{
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.12),
+    inset 0 -4px 8px rgba(0,0,0,.35),
+    0 16px 26px rgba(0,0,0,.3);
+}
+
+/* 按压效果 */
+.leather-btn:active{
+  transform: translateY(0);
+  box-shadow:
+    inset 0 4px 8px rgba(0,0,0,.4),
+    0 6px 12px rgba(0,0,0,.25);
+}
