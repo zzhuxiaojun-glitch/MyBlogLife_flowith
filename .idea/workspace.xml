@@ -4,16 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="15cdb14a-5204-46df-9cf1-9e1b95be03b4" name="更改" comment="20260122_1742_L0+ImproveLOL">
-      <change afterPath="$PROJECT_DIR$/.junie/guidelines.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/partials/_friend_meng_card.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/MyBlogLife_20260120.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/MyBlogLife_20260120.iml" afterDir="false" />
+    <list default="true" id="15cdb14a-5204-46df-9cf1-9e1b95be03b4" name="更改" comment="20260224_1500_">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ink/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/ink/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/site.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/site.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/friend_z/friend_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/friend_z/friend_list.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/pages/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/pages/home.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -170,7 +162,10 @@
       <workItem from="1771463902068" duration="761000" />
       <workItem from="1771466889062" duration="22000" />
       <workItem from="1771846095432" duration="9630000" />
-      <workItem from="1771892980425" duration="8483000" />
+      <workItem from="1771892980425" duration="11971000" />
+      <workItem from="1771939724148" duration="3745000" />
+      <workItem from="1771978299264" duration="5836000" />
+      <workItem from="1772003252524" duration="597000" />
     </task>
     <task id="LOCAL-00001" summary="20260120_1608_commit">
       <option name="closed" value="true" />
@@ -260,7 +255,23 @@
       <option name="project" value="LOCAL" />
       <updated>1769071345082</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="20260224_1205_PutStatic">
+      <option name="closed" value="true" />
+      <created>1771902288552</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1771902288552</updated>
+    </task>
+    <task id="LOCAL-00013" summary="20260224_1500_">
+      <option name="closed" value="true" />
+      <created>1771911904519</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1771911904519</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -276,7 +287,9 @@
     <MESSAGE value="20260122_1630_L0+ImproveInk:CREATURES" />
     <MESSAGE value="20260122_1706_L0+ImproveInk:CREATURES_Better" />
     <MESSAGE value="20260122_1742_L0+ImproveLOL" />
-    <option name="LAST_COMMIT_MESSAGE" value="20260122_1742_L0+ImproveLOL" />
+    <MESSAGE value="20260224_1205_PutStatic" />
+    <MESSAGE value="20260224_1500_" />
+    <option name="LAST_COMMIT_MESSAGE" value="20260224_1500_" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

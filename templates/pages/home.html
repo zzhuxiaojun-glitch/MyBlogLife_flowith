@@ -84,25 +84,54 @@
 
     <div class="scene-grid">
       <div class="scene-card">
-        <div class="scene-img">这里放【厨房】图片</div>
+        <div class="scene-img">
+            <!-- ▼点击后大图▼ -->
+            <img
+                src="{% static 'images/homeHerbKitchen.png' %}"
+                alt="HerbKitchen"
+                class="clickable-img"
+                data-modal-img="{% static 'images/homeHerbKitchen.png' %}"
+            >
+        </div>
         <h3>厨房</h3>
         <p>木制碗盆与香草香气，猫饭奶奶的拿手料理。</p>
       </div>
 
       <div class="scene-card">
-        <div class="scene-img">这里放【药草花园】图片</div>
+        <div class="scene-img">
+            <img
+                src="{% static 'images/homeHerbGarden.png' %}"
+                alt="HerbGarden"
+                class="clickable-img"
+                data-modal-img="{% static 'images/homeHerbGarden.png' %}"
+            >
+        </div>
         <h3>药草花园</h3>
         <p>温室与露天花圃，夜里有微光魔法苔藓。</p>
       </div>
 
       <div class="scene-card">
-        <div class="scene-img">这里放【药浴石头温泉】图片</div>
+        <div class="scene-img">
+            <img
+                src="{% static 'images/homeHerbPool.png' %}"
+                alt="HerbPool"
+                class="clickable-img"
+                data-modal-img="{% static 'images/homeHerbPool.png' %}"
+            >
+        </div>
         <h3>药浴石头温泉</h3>
         <p>药草蒸汽与石头池，舒缓疲劳与心绪。</p>
       </div>
 
       <div class="scene-card">
-        <div class="scene-img">这里放【魔法自动贩卖机】图片</div>
+        <div class="scene-img">
+            <img
+                src="{% static 'images/homeHerbMagic.png' %}"
+                alt="HerbMagic"
+                class="clickable-img"
+                data-modal-img="{% static 'images/homeHerbMagic.png' %}"
+            >
+        </div>
         <h3>魔法自动贩卖机</h3>
         <p>卖药草气泡饮，用“药草院院卡点数”购买。</p>
       </div>
@@ -201,5 +230,17 @@
     </div>
   </div>
 </section>
+
+
+
+    <!-- 通用图片放大 Modal -->
+<div class="img-modal" id="imgModal" aria-hidden="true">
+  <div class="img-modal-backdrop" data-close="true"></div>
+  <div class="img-modal-panel">
+    <button class="img-modal-close" data-close="true">×</button>
+    <img id="imgModalImg" src="" alt="">
+  </div>
+</div>
+
 
 {% endblock %}
