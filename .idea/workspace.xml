@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="15cdb14a-5204-46df-9cf1-9e1b95be03b4" name="更改" comment="20260225_1625_">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="15cdb14a-5204-46df-9cf1-9e1b95be03b4" name="更改" comment="20260226_0116_" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -37,7 +35,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="master" />
+        <entry key="$PROJECT_DIR$" value="2d83e399e2a956bce6536034ca763e6913ffeb2e" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -85,7 +83,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "django.template.preview.state": "SHOW_PREVIEW",
-    "git-widget-placeholder": "try1__20260226",
+    "git-widget-placeholder": "master",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/2025.10.16_move/IVIS_new/IT相关/Django_Learn/MyBlogLife_20260120",
@@ -165,7 +163,7 @@
       <workItem from="1771939724148" duration="3745000" />
       <workItem from="1771978299264" duration="5836000" />
       <workItem from="1772003252524" duration="621000" />
-      <workItem from="1772034030139" duration="1830000" />
+      <workItem from="1772034030139" duration="2145000" />
     </task>
     <task id="LOCAL-00001" summary="20260120_1608_commit">
       <option name="closed" value="true" />
@@ -279,7 +277,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772004346945</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="20260226_0116_">
+      <option name="closed" value="true" />
+      <created>1772036255166</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1772036255166</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -298,7 +304,8 @@
     <MESSAGE value="20260224_1205_PutStatic" />
     <MESSAGE value="20260224_1500_" />
     <MESSAGE value="20260225_1625_" />
-    <option name="LAST_COMMIT_MESSAGE" value="20260225_1625_" />
+    <MESSAGE value="20260226_0116_" />
+    <option name="LAST_COMMIT_MESSAGE" value="20260226_0116_" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
