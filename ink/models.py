@@ -32,6 +32,14 @@ class InkPost(models.Model):    # create TABLE InkPost
     summary = models.TextField(blank=True)
 
     # db字段：附件 →✅上传文件（doc/pdf/excel等） | 数据类型：File
+    cover_image = models.ImageField(
+        "文章封面",
+        upload_to="ink/covers/",
+        blank=True,
+        null=True,
+        help_text="建议尺寸: 1200x600"
+    )
+
     attachment = models.FileField(
         upload_to="ink/attachments/",
         blank=True,
