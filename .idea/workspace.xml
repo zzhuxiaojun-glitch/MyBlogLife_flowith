@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="15cdb14a-5204-46df-9cf1-9e1b95be03b4" name="更改" comment="20260227_1026_flowithstart">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="15cdb14a-5204-46df-9cf1-9e1b95be03b4" name="更改" comment="20260227_1042_flowithstart" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -51,7 +49,7 @@
 }</component>
   <component name="GithubPullRequestsUISettings"><![CDATA[{
   "selectedUrlAndAccountId": {
-    "url": "https://github.com/zzhuxiaojun-glitch/MyBlogLife_flowith.git",
+    "url": "https://github.com/zzhuxiaojun-glitch/MyBlogLife.git",
     "accountId": "b4ebaf25-3063-41d3-bfb0-0cd9ffac9e5e"
   }
 }]]></component>
@@ -175,7 +173,7 @@
       <workItem from="1772034030139" duration="2787000" />
       <workItem from="1772042583289" duration="191000" />
       <workItem from="1772080043729" duration="1383000" />
-      <workItem from="1772155410686" duration="1130000" />
+      <workItem from="1772155410686" duration="1494000" />
     </task>
     <task id="LOCAL-00001" summary="20260120_1608_commit">
       <option name="closed" value="true" />
@@ -321,7 +319,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772155975009</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="20260227_1042_flowithstart">
+      <option name="closed" value="true" />
+      <created>1772156564923</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1772156564923</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -342,7 +348,8 @@
     <MESSAGE value="20260225_1625_" />
     <MESSAGE value="20260226_0116_" />
     <MESSAGE value="20260227_1026_flowithstart" />
-    <option name="LAST_COMMIT_MESSAGE" value="20260227_1026_flowithstart" />
+    <MESSAGE value="20260227_1042_flowithstart" />
+    <option name="LAST_COMMIT_MESSAGE" value="20260227_1042_flowithstart" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
